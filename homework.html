@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      .red {
+        background-color: red;
+      }
+
+      .blue {
+        background-color: blue;
+      }
+
+      li {
+        height: 10px;
+        width: 10px;
+      }
+
+      div {
+        height: 400px;
+        background-color: grey;
+      }
+
+      #runaway {
+        position: absolute;
+        width: 100px;
+        height: 100px;
+        background-color: aqua;
+      }
+    </style>
+  </head>
+  <body>
+    <ul>
+      <li></li>
+      <li id="secondLi"></li>
+      <li></li>
+      <li></li>
+    </ul>
+    <div></div>
+
+    <button id="first">1</button>
+    <button id="second">2</button>
+    <button id="third">3</button>
+    <button id="fourth">4</button>
+
+    <div id="runaway">I will runaway</div>
+
+    <input type="color" id="color"/>
+    <input type="text" id="login">
+
+    <span id="takeaway"></span>
+    <script>
+      // 1.Создайте класс, который будет создавать пользователей с именем и фамилией.
+      // Добавить к классу метод для вывода имени и фамилии
+
+      let arrNames = ["Ivan", "Sergei", "Volodymyr"];
+      let arrSurNames = ["Shevchenko", "Potapovich", "Lebigovich"];
+
+      class User {
+        constructor() {
+          this.name = arrNames[Math.ceil(Math.random() * 2)];
+          this.surname = arrSurNames[Math.ceil(Math.random() * 2)];
+        }
+        showUserData() {
+          return this.name + " " + this.surname;
+        }
+      }
+
+      // 2. Создайте список состоящий из 4 листов.
+      // Используя джс обратись к 2 li и с использованием навигации по DOM дай 1 элементу синий фон, а 3 красный
+
+      let secondLi = document.querySelector("#secondLi");
+      secondLi.nextElementSibling.classList.add("red");
+      secondLi.previousElementSibling.classList.add("blue");
+
+      // 3. Создайте див высотой 400 пикселей и добавь на него событие наведения мышки.
+      // При наведении мышки выведите текстом координаты, где находится курсор мышки
+      let div = document.querySelector("div");
+      div.addEventListener("mouseover", (e) => {
+        div.innerText = "Client X: " + e.clientX + ", Client Y: " + e.clientY;
+      });
+
+      // 4. Создайте кнопки 1,2,3,4 и при нажатии на кнопку выведи информацию о том какая кнопка была нажата
+      let [...btns] = document.querySelectorAll("button");
+      btns.forEach((el) => {
+        el.addEventListener("click", (e) => {
+          console.log(e.target);
+        });
+      });
+
+      // 5. Создайте див и сделай так, чтобы при наведении на див, див изменял свое положение на странице
+      let divRunaway = document.querySelector("#runaway");
+      divRunaway.addEventListener("mouseover", () => {
+        const x = Math.random() * window.innerWidth;
+        const y = Math.random() * window.innerHeight;
+
+        divRunaway.style.left = x + "px";
+        divRunaway.style.top = y + "px";
+      });
+
+      // 6. Создайте поле для ввода цвета, когда пользователь выберет какой-то цвет сделай его фоном body
+      let color = document.querySelector('#color')
+      color.addEventListener('change', () => {
+        document.body.style.backgroundColor = `${color.value}`
+      })
+
+      // 7. Создайте инпут для ввода логина, когда пользователь начнет вводить данные в инпут выводи их в консоль 
+      let login = document.querySelector('#login')
+      login.addEventListener('keyup', (e) => {
+        console.log(login.value)
+      })
+
+      // 8. Создайте поле для ввода данных поcле введения данных выведите текст под полем
+      login.addEventListener('blur', () => {
+        let span = document.querySelector('#takeaway')
+        span.innerText = login.value;
+      })
+    </script>
+  </body>
+</html>
